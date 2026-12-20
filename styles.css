@@ -16,6 +16,8 @@
 
 * { box-sizing: border-box; }
 
+html, body { touch-action: none; }
+
 body {
   min-width: 320px;
   min-height: 100vh;
