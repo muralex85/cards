@@ -13,6 +13,7 @@ const cardDialog = $("#cardDialog");
 const cardForm = $("#cardForm");
 const dialogTitle = $("#dialogTitle");
 const cardLabel = $("#cardLabel");
+const cardHidden = $("#cardHidden");
 const cardImage = $("#cardImage");
 const cardAudio = $("#cardAudio");
 const imageNote = $("#imageNote");
@@ -124,6 +125,7 @@ manageButton.addEventListener("blur", cancelHold);
 function makeCardElement(card) {
   const article = document.createElement("article");
   article.className = "card-tile";
+  if (card.hidden) article.classList.add("is-hidden-card");
 
   const activate = document.createElement("button");
   activate.type = "button";
@@ -167,6 +169,12 @@ function makeCardElement(card) {
   if (isManaging) {
     const actions = document.createElement("div");
     actions.className = "manager-actions";
+    if (card.hidden) {
+      const hiddenNote = document.createElement("span");
+      hiddenNote.className = "hidden-card-note";
+      hiddenNote.textContent = "Скрыта";
+      actions.append(hiddenNote);
+    }
     const edit = document.createElement("button");
     edit.type = "button";
     edit.textContent = "Изменить";
@@ -187,9 +195,10 @@ function makeCardElement(card) {
 function renderCards() {
   cardImageUrls.forEach((url) => URL.revokeObjectURL(url));
   cardImageUrls = [];
-  cardsGrid.replaceChildren(...cards.map(makeCardElement));
-  emptyState.hidden = cards.length > 0;
-  cardsGrid.hidden = cards.length === 0;
+  const displayedCards = isManaging ? cards : cards.filter((card) => !card.hidden);
+  cardsGrid.replaceChildren(...displayedCards.map(makeCardElement));
+  emptyState.hidden = displayedCards.length > 0;
+  cardsGrid.hidden = displayedCards.length === 0;
 }
 
 function activateCard(element, card) {
@@ -288,6 +297,7 @@ function openCardDialog(card = null) {
   editingCard = card;
   dialogTitle.textContent = card ? "Изменить карточку" : "Новая карточка";
   cardLabel.value = card?.label || "";
+  cardHidden.checked = Boolean(card?.hidden);
   imageNote.textContent = card?.imageBlob
     ? "Текущая картинка сохранится, если выбрать новую."
     : "Выберите фото или картинку с устройства.";
@@ -404,6 +414,7 @@ cardForm.addEventListener("submit", async (event) => {
       id: editingCard?.id,
       createdAt: editingCard?.createdAt,
       label,
+      hidden: cardHidden.checked,
       imageBlob,
       audioBlob,
     });
