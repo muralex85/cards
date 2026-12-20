@@ -35,6 +35,7 @@ let installPrompt = null;
 let activeAudio = null;
 let activeAudioUrl = null;
 let cardImageUrls = [];
+let lastCardActivationAt = 0;
 
 function showStatus(message, isError = false) {
   statusMessage.textContent = message;
@@ -163,7 +164,18 @@ function makeCardElement(card) {
     activate.append(audioMark);
   }
 
-  activate.addEventListener("click", () => activateCard(article, card));
+  activate.addEventListener("pointerdown", (event) => {
+    if (isManaging) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    // Несколько почти одновременных касаний считаем одним нажатием.
+    const now = performance.now();
+    if (now - lastCardActivationAt < 500) return;
+    lastCardActivationAt = now;
+
+    event.preventDefault();
+    activateCard(article, card);
+  });
   article.append(activate);
 
   if (isManaging) {
