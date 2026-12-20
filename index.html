@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f3f6f1">
+    <meta name="description" content="Простые карточки с голосовыми подсказками">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <title>Карточки</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="manage-group">
+          <button id="manageButton" class="manage-button" type="button"
+            aria-label="Удерживайте, чтобы открыть режим управления карточками"
+            aria-pressed="false" aria-describedby="manageHint">
+            <span class="manage-icon" aria-hidden="true">☰</span>
+            <span id="manageButtonLabel">Управление</span>
+            <span class="hold-progress" aria-hidden="true"></span>
+          </button>
+          <p id="manageHint" class="manage-hint">Чтобы изменить карточки, удерживайте кнопку 0,8 секунды.</p>
+        </div>
+        <button id="installButton" class="install-button" type="button" hidden>Установить</button>
+      </header>
+
+      <section id="managerBar" class="manager-bar" aria-label="Управление карточками" hidden>
+        <span class="manager-title">Режим взрослого</span>
+        <button id="addCardButton" class="primary-button" type="button">＋ Добавить карточку</button>
+      </section>
+
+      <section id="cardsRegion" class="cards-region" aria-label="Карточки">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true">◻</div>
+          <h2>Здесь появятся карточки</h2>
+          <p>Взрослый может добавить первую карточку через режим управления.</p>
+        </div>
+        <div id="cardsGrid" class="cards-grid" aria-live="polite"></div>
+      </section>
+
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+    </main>
+
+    <dialog id="cardDialog" class="card-dialog" aria-labelledby="dialogTitle">
+      <form id="cardForm" class="card-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Карточка</p>
+            <h2 id="dialogTitle">Новая карточка</h2>
+          </div>
+          <button id="closeDialogButton" class="icon-button" type="button" aria-label="Закрыть">×</button>
+        </div>
+
+        <label class="field-label" for="cardLabel">Подпись</label>
+        <input id="cardLabel" name="label" type="text" maxlength="48" autocomplete="off" required placeholder="Например: пить воду">
+
+        <label class="field-label" for="cardImage">Картинка</label>
+        <input id="cardImage" name="image" type="file" accept="image/*">
+        <p id="imageNote" class="field-note">Выберите фото или картинку с устройства.</p>
+
+        <label class="field-label" for="cardAudio">Звук</label>
+        <input id="cardAudio" name="audio" type="file" accept="audio/*">
+        <div class="audio-controls">
+          <button id="recordButton" class="secondary-button" type="button">● Записать голос</button>
+          <span id="recordingIndicator" class="recording-indicator" hidden>Идёт запись…</span>
+        </div>
+        <p id="audioNote" class="field-note">Можно загрузить аудиофайл или записать короткую фразу.</p>
+        <audio id="audioPreview" class="audio-preview" controls hidden></audio>
+
+        <div class="form-actions">
+          <button id="cancelButton" class="secondary-button" type="button">Отмена</button>
+          <button class="primary-button" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js?v=5"></script>
+  </body>
+</html>
