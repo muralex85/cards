@@ -7,7 +7,7 @@
     <meta name="description" content="Простые карточки с голосовыми подсказками">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=6">
     <title>Карточки</title>
   </head>
   <body>
@@ -56,6 +56,11 @@
         <label class="field-label" for="cardLabel">Подпись</label>
         <input id="cardLabel" name="label" type="text" maxlength="48" autocomplete="off" required placeholder="Например: пить воду">
 
+        <label class="hidden-toggle" for="cardHidden">
+          <input id="cardHidden" name="hidden" type="checkbox">
+          <span>Скрыть карточку</span>
+        </label>
+
         <label class="field-label" for="cardImage">Картинка</label>
         <input id="cardImage" name="image" type="file" accept="image/*">
         <p id="imageNote" class="field-note">Выберите фото или картинку с устройства.</p>
@@ -76,6 +81,6 @@
       </form>
     </dialog>
 
-    <script type="module" src="app.js?v=5"></script>
+    <script type="module" src="app.js?v=6"></script>
   </body>
 </html>
