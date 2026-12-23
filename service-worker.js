@@ -1,9 +1,9 @@
-const CACHE_NAME = "visual-cards-shell-v13";
+const CACHE_NAME = "visual-cards-shell-v14";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=7",
-  "./app.js?v=8",
+  "./styles.css?v=8",
+  "./app.js?v=9",
   "./storage.js?v=2",
   "./manifest.webmanifest",
   "./icons/app-icon.svg",
