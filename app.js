@@ -14,6 +14,7 @@ const cardForm = $("#cardForm");
 const dialogTitle = $("#dialogTitle");
 const cardLabel = $("#cardLabel");
 const cardHidden = $("#cardHidden");
+const colorPalette = $("#colorPalette");
 const cardImage = $("#cardImage");
 const cardAudio = $("#cardAudio");
 const imageNote = $("#imageNote");
@@ -36,6 +37,7 @@ let activeAudio = null;
 let activeAudioUrl = null;
 let cardImageUrls = [];
 let lastCardActivationAt = 0;
+let selectedCardColor = "#ffffff";
 
 function showStatus(message, isError = false) {
   statusMessage.textContent = message;
@@ -133,6 +135,7 @@ function makeCardElement(card) {
   activate.className = "card-face";
   activate.setAttribute("aria-label", card.label);
   activate.disabled = isManaging;
+  activate.style.backgroundColor = card.backgroundColor || "#ffffff";
 
   const imageWrap = document.createElement("span");
   imageWrap.className = "card-image-wrap";
@@ -303,6 +306,19 @@ function closeCardDialog() {
   resetFormState();
 }
 
+function updateColorPalette() {
+  colorPalette.querySelectorAll("[data-color]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.color === selectedCardColor));
+  });
+}
+
+colorPalette.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-color]");
+  if (!button) return;
+  selectedCardColor = button.dataset.color;
+  updateColorPalette();
+});
+
 function openCardDialog(card = null) {
   if (!isManaging) return;
   resetFormState();
@@ -310,6 +326,8 @@ function openCardDialog(card = null) {
   dialogTitle.textContent = card ? "Изменить карточку" : "Новая карточка";
   cardLabel.value = card?.label || "";
   cardHidden.checked = Boolean(card?.hidden);
+  selectedCardColor = card?.backgroundColor || "#ffffff";
+  updateColorPalette();
   imageNote.textContent = card?.imageBlob
     ? "Текущая картинка сохранится, если выбрать новую."
     : "Выберите фото или картинку с устройства.";
@@ -427,6 +445,7 @@ cardForm.addEventListener("submit", async (event) => {
       createdAt: editingCard?.createdAt,
       label,
       hidden: cardHidden.checked,
+      backgroundColor: selectedCardColor,
       imageBlob,
       audioBlob,
     });
