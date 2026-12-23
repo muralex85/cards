@@ -38,7 +38,7 @@ button:focus-visible, input:focus-visible, audio:focus-visible {
   width: min(1120px, 100%);
   min-height: 100vh;
   margin-inline: auto;
-  padding: max(24px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  padding: max(24px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
 }
 
 .topbar {
@@ -124,7 +124,8 @@ h2 { margin: 0; font-size: 1.35rem; }
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 20px;
+  column-gap: 32px;
+  row-gap: 20px;
 }
 
 .card-tile {
@@ -247,7 +248,7 @@ h2 { margin: 0; font-size: 1.35rem; }
 .form-actions { display: flex; justify-content: end; gap: 10px; margin-top: 10px; }
 
 @media (max-width: 560px) {
-  .app-shell { padding-inline: 16px; }
+  .app-shell { padding-inline: 8px; }
   .topbar { flex-wrap: wrap; }
   .topbar { align-items: start; }
   .manage-group { flex: 1 1 100%; gap: 10px; }
@@ -256,7 +257,7 @@ h2 { margin: 0; font-size: 1.35rem; }
   .manage-hint { font-size: clamp(.65rem, 2.4vw, .82rem); }
   .manager-bar { align-items: stretch; flex-direction: column; }
   .manager-bar .primary-button { width: 100%; }
-  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 16px; }
   .card-face { min-height: 204px; padding: 8px; border-radius: 19px; }
   .card-image-wrap { min-height: 132px; border-radius: 13px; }
   .card-label { padding: 12px 4px 7px; font-size: 1.1rem; }
