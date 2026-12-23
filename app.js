@@ -125,6 +125,14 @@ manageButton.addEventListener("keyup", (event) => {
 });
 manageButton.addEventListener("blur", cancelHold);
 
+function getReadableTextColor(hexColor) {
+  const hex = hexColor.replace("#", "");
+  const channels = [0, 2, 4].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
+  const linear = channels.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  return luminance > 0.179 ? "#20302b" : "#ffffff";
+}
+
 function makeCardElement(card) {
   const article = document.createElement("article");
   article.className = "card-tile";
@@ -136,6 +144,7 @@ function makeCardElement(card) {
   activate.setAttribute("aria-label", card.label);
   activate.disabled = isManaging;
   activate.style.backgroundColor = card.backgroundColor || "#ffffff";
+  activate.style.color = getReadableTextColor(card.backgroundColor || "#ffffff");
 
   const imageWrap = document.createElement("span");
   imageWrap.className = "card-image-wrap";
