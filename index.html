@@ -7,7 +7,7 @@
     <meta name="description" content="Простые карточки с голосовыми подсказками">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=7">
     <title>Карточки</title>
   </head>
   <body>
@@ -61,6 +61,20 @@
           <span>Скрыть карточку</span>
         </label>
 
+        <fieldset class="color-fieldset">
+          <legend class="field-label">Цвет фона карточки</legend>
+          <div id="colorPalette" class="color-palette" aria-label="Выберите цвет фона">
+            <button class="color-swatch" type="button" data-color="#ffffff" aria-label="Белый" aria-pressed="true" style="--swatch-color:#ffffff"></button>
+            <button class="color-swatch" type="button" data-color="#fff1c7" aria-label="Светло-жёлтый" aria-pressed="false" style="--swatch-color:#fff1c7"></button>
+            <button class="color-swatch" type="button" data-color="#ffe0cc" aria-label="Персиковый" aria-pressed="false" style="--swatch-color:#ffe0cc"></button>
+            <button class="color-swatch" type="button" data-color="#f8dce5" aria-label="Розовый" aria-pressed="false" style="--swatch-color:#f8dce5"></button>
+            <button class="color-swatch" type="button" data-color="#e8e0fa" aria-label="Сиреневый" aria-pressed="false" style="--swatch-color:#e8e0fa"></button>
+            <button class="color-swatch" type="button" data-color="#dceafa" aria-label="Голубой" aria-pressed="false" style="--swatch-color:#dceafa"></button>
+            <button class="color-swatch" type="button" data-color="#dcefe4" aria-label="Мятный" aria-pressed="false" style="--swatch-color:#dcefe4"></button>
+            <button class="color-swatch" type="button" data-color="#e9edf0" aria-label="Светло-серый" aria-pressed="false" style="--swatch-color:#e9edf0"></button>
+          </div>
+        </fieldset>
+
         <label class="field-label" for="cardImage">Картинка</label>
         <input id="cardImage" name="image" type="file" accept="image/*">
         <p id="imageNote" class="field-note">Выберите фото или картинку с устройства.</p>
@@ -81,6 +95,6 @@
       </form>
     </dialog>
 
-    <script type="module" src="app.js?v=7"></script>
+    <script type="module" src="app.js?v=8"></script>
   </body>
 </html>
